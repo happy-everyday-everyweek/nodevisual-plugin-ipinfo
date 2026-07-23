@@ -1,0 +1,33 @@
+{
+  "id": "ip_info",
+  "displayName": "IP 地址查询",
+  "description": "通过 ip-api.com 查询 IP 地址的地理位置信息",
+  "version": "1.0.0",
+  "author": "NodeVisual",
+  "category": "http",
+  "inputs": [
+    {"name": "ip", "type": "string", "required": true, "description": "要查询的 IP 地址"}
+  ],
+  "outputs": [
+    {"name": "country", "type": "string", "description": "国家"},
+    {"name": "city", "type": "string", "description": "城市"},
+    {"name": "lat", "type": "number", "description": "纬度"},
+    {"name": "lon", "type": "number", "description": "经度"},
+    {"name": "query", "type": "string", "description": "查询的 IP"}
+  ],
+  "configSchema": [],
+  "executor": {
+    "type": "http",
+    "method": "GET",
+    "url": "http://ip-api.com/json/{{inputs.ip}}",
+    "headers": {"Accept": "application/json"},
+    "responseMapping": {
+      "country": "$.country",
+      "city": "$.city",
+      "lat": "$.lat",
+      "lon": "$.lon",
+      "query": "$.query"
+    },
+    "timeoutMs": 10000
+  }
+}
